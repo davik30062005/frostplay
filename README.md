@@ -22,17 +22,21 @@ RAM lấy lại được nhiều hay ít tuỳ số app đang mở. Nếu máy g
 
 Cần Windows 11 hoặc Windows 10 64-bit.
 
-1. Vào mục **Releases**, tải file zip rồi giải nén.
-2. **Sửa `frostplay.toml` trước**: thêm app bạn muốn vẫn chạy khi chơi vào `exceptions`, và phần mềm quạt, chuột, bàn phím vào `protected`.
-3. Mở PowerShell trong thư mục vừa giải nén rồi chạy:
+Vào mục **Releases**, tải **`FrostPlay-Setup-….exe`** rồi mở. Windows sẽ hỏi quyền quản trị. FrostPlay được cài vào `C:\Program Files\FrostPlay` và tự chạy mỗi khi bạn đăng nhập, qua Task Scheduler.
+
+Cài xong, hãy **xem lại cấu hình** (bộ cài mở sẵn cho bạn, sau này vào menu Start, mục **Cấu hình FrostPlay**): thêm app bạn muốn vẫn chạy khi chơi vào `exceptions`, và phần mềm quạt, chuột, bàn phím vào `protected`.
+
+Cài đè bản mới thì cấu hình đã sửa vẫn được giữ. Gỡ trong **Settings > Apps** của Windows: mọi app đang đóng băng được trả lại trước khi gỡ.
+
+### Cách khác: dùng file zip
+
+Tải file zip, giải nén, sửa `frostplay.toml` rồi mở PowerShell trong thư mục đó và chạy:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Windows sẽ hỏi quyền quản trị. FrostPlay được chép vào `C:\Program Files\FrostPlay` và tự chạy mỗi khi bạn đăng nhập, qua Task Scheduler.
-
-Gỡ cài đặt (mọi app đang đóng băng được trả lại trước khi gỡ):
+Gỡ cài đặt:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "C:\Program Files\FrostPlay\install.ps1" -Uninstall
@@ -54,7 +58,7 @@ Nhật ký nằm ở `frostplay.log` cạnh file exe.
 
 ## Cấu hình
 
-`frostplay.toml` có chú thích cho từng mục. Sau khi cài, file đang dùng là bản trong `C:\Program Files\FrostPlay` (cần quyền quản trị để sửa). Sửa xong thì chạy lại task "FrostPlay" hoặc đăng nhập lại.
+`frostplay.toml` có chú thích cho từng mục. Sau khi cài, file đang dùng là bản trong `C:\Program Files\FrostPlay`. Mở nó bằng mục **Cấu hình FrostPlay** trong menu Start: lưu file rồi bấm OK, FrostPlay kiểm tra lỗi và áp dụng ngay.
 
 ## Nếu có sự cố
 
@@ -73,10 +77,10 @@ cargo test
 cargo build --release
 ```
 
-Chép `frostplay.exe` và `frostplayd.exe` trong `target\release` ra cạnh `install.ps1` và `frostplay.toml` rồi chạy `install.ps1`. Cần Rust 1.89 trở lên (toolchain MSVC).
+Chép `frostplay.exe` và `frostplayd.exe` trong `target\release` ra cạnh `install.ps1` và `frostplay.toml` rồi chạy `install.ps1`. Tạo bộ cài bằng [Inno Setup](https://jrsoftware.org/isinfo.php): `ISCC.exe installer\setup.iss`, kết quả nằm trong `dist`. Cần Rust 1.89 trở lên (toolchain MSVC).
 
 ---
 
 ## English summary
 
-FrostPlay suspends your other apps while a game is running and resumes them when it closes, so CPU and RAM go to the game. It finds Steam and Riot games automatically (plus any folders you add), keeps chosen apps running, puts others in EcoQoS, and pauses a few Windows services. The list of frozen processes is written to disk first, and two processes watch each other, so everything is resumed even if one is killed. Edit `frostplay.toml`, then run `install.ps1` (needs admin). `Ctrl+Alt+F` toggles freezing during a game; `frostplay plan` previews what would be frozen. It does not read, modify or inject into games. Use at your own risk.
+FrostPlay suspends your other apps while a game is running and resumes them when it closes, so CPU and RAM go to the game. It finds Steam and Riot games automatically (plus any folders you add), keeps chosen apps running, puts others in EcoQoS, and pauses a few Windows services. The list of frozen processes is written to disk first, and two processes watch each other, so everything is resumed even if one is killed. Run the setup program (needs admin), or edit `frostplay.toml` and run `install.ps1` from the zip. `Ctrl+Alt+F` toggles freezing during a game; `frostplay plan` previews what would be frozen. It does not read, modify or inject into games. Use at your own risk.

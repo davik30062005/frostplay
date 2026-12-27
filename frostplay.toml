@@ -1,4 +1,5 @@
-# Sửa xong thì chạy lại task "FrostPlay" (hoặc đăng xuất/đăng nhập) để áp dụng.
+# Sửa bằng mục "Cấu hình FrostPlay" trong menu Start thì được kiểm tra và áp dụng luôn.
+# Sửa cách khác thì chạy lại task "FrostPlay" (hoặc đăng xuất/đăng nhập) để áp dụng.
 
 # APP NGOẠI LỆ: vẫn chạy khi chơi game, kể cả các tiến trình con của nó.
 # Ghi tên file exe, không có đuôi .exe. Chạy hết công suất.
