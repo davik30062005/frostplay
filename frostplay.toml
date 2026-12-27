@@ -1,0 +1,48 @@
+# Sửa xong thì chạy lại task "FrostPlay" (hoặc đăng xuất/đăng nhập) để áp dụng.
+
+# APP NGOẠI LỆ: vẫn chạy khi chơi game, kể cả các tiến trình con của nó.
+# Ghi tên file exe, không có đuôi .exe. Chạy hết công suất.
+exceptions = ["chrome", "utube-rust", "vlc", "obs64", "steam", "steamwebhelper", "RiotClientServices", "EpicGamesLauncher"]
+
+# CHẠY TIẾT KIỆM (EcoQoS): vẫn hoạt động khi chơi game nhưng Windows hạ công suất CPU của nó.
+# Hợp với chat voice và trình tải. Tính cả tiến trình con. Không giải phóng RAM như đóng băng.
+eco = ["Discord", "IDMan", "qbittorrent"]
+
+# KHÔNG ĐƯỢC ĐỤNG VÀO: đóng băng sẽ hỏng máy hoặc gây lag chuột/phím.
+# Khác với exceptions: app được mở TỪ những cái này vẫn bị đóng băng.
+# (Mọi thứ trong C:\Windows cũng tự động không bị đóng băng.)
+protected = [
+  # Dùng shell thay cho Explorer thì thêm tên exe của nó vào đây.
+  # quạt, nhiệt độ, ép xung, card đồ hoạ
+  "FanControl", "MSIAfterburner", "RTSS", "HWiNFO64", "LibreHardwareMonitor", "ThrottleStop", "RyzenMaster",
+  "RadeonSoftware", "cncmd", "atieclxx", "nvcontainer", "NVIDIA Overlay",
+  # anti-cheat
+  "vgc", "vgtray", "EasyAntiCheat", "EasyAntiCheat_EOS", "BEService",
+  # bộ gõ tiếng Việt và app đổi phím (đang giữ hook bàn phím/chuột)
+  "UniKeyNT", "EVKey64", "EVKey", "OpenKey64", "OpenKey",
+  "AutoHotkey", "AutoHotkey32", "AutoHotkey64", "AutoHotkeyU64", "PowerToys", "PowerToys.KeyboardManagerEngine",
+  # chuột, bàn phím, âm thanh
+  "lghub", "lghub_agent", "voicemeeter", "voicemeeterpro", "voicemeeter8", "voicemeeter8x64",
+]
+
+# Service tạm dừng khi chơi, chơi xong tự bật lại. Chỉ thêm service bạn hiểu rõ.
+# wuauserv = Windows Update, BITS = tải ngầm, WSearch = lập chỉ mục tìm kiếm.
+stop_services = ["SysMain", "wuauserv", "BITS", "WSearch"]
+
+poll_seconds = 2        # kiểm tra game đang chạy
+scan_seconds = 30       # quét lại thư viện Steam và Riot
+exit_delay_seconds = 8  # game tắt hẳn chừng này giây mới tính là đã đóng
+
+# Thư mục game ngoài Steam/Riot: mỗi thư mục con là một game
+extra_roots = ['C:\Program Files\Epic Games', 'C:\XboxGames']
+ignore_folders = ["Riot Client", "Steamworks Shared", "Launcher", "wallpaper_engine"]
+
+# Game nhận diện theo exe, chỉ tính khi có cửa sổ hiện ra
+[[extra_games]]
+name = "Roblox"
+exe = "RobloxPlayerBeta"
+
+[[extra_games]]
+name = "Minecraft"
+exe = "javaw"
+title_prefix = "Minecraft"
